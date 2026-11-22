@@ -1,0 +1,30 @@
+<div style="background:white; padding:20px; margin:15px; border-radius:15px; text-align:center;">
+<h2>🧠 Spoorti Quiz Game!</h2>
+<p id="question">1. C language na father yaaru?</p>
+<button onclick="check('A')" style="padding:10px; margin:5px; width:80%;">A) Dennis Ritchie</button><br>
+<button onclick="check('B')" style="padding:10px; margin:5px; width:80%;">B) Bill Gates</button><br>
+<button onclick="check('C')" style="padding:10px; margin:5px; width:80%;">C) Steve Jobs</button>
+<p id="result" style="font-weight:bold;"></p>
+<p>Score: <span id="score">0</span></p>
+</div>
+
+<script>
+let score = 0;
+let q = 1;
+function check(ans){
+  if(q==1 && ans=='A'){ score+=10; document.getElementById('result').innerText='Correct! Super Spoorti! 🎉'; }
+  else if(q==1){ document.getElementById('result').innerText='Wrong! Correct answer Dennis Ritchie'; }
+  else if(q==2 && ans=='B'){ score+=10; document.getElementById('result').innerText='Correct! 🎉'; }
+  else if(q==2){ document.getElementById('result').innerText='Wrong! Correct answer B'; }
+  else if(q==3 && ans=='A'){ score+=10; document.getElementById('result').innerText='Correct! You Won! 🏆'; }
+  else if(q==3){ document.getElementById('result').innerText='Game Over!'; }
+  document.getElementById('score').innerText=score;
+  setTimeout(next, 1500);
+}
+function next(){
+  q++;
+  if(q==2){ document.getElementById('question').innerText='2. Python na symbol yavdu?'; document.querySelectorAll('button')[0].innerText='A) Lion'; document.querySelectorAll('button')[1].innerText='B) Snake'; document.querySelectorAll('button')[2].innerText='C) Tiger'; document.getElementById('result').innerText=''; }
+  if(q==3){ document.getElementById('question').innerText='3. HTML ante yenu?'; document.querySelectorAll('button')[0].innerText='A) Hyper Text Markup Language'; document.querySelectorAll('button')[1].innerText='B) High Text Machine Language'; document.querySelectorAll('button')[2].innerText='C) Hyper Text Machine Language'; document.getElementById('result').innerText=''; }
+  if(q>3){ document.getElementById('question').innerText='Game Mugithu! Ninna Score: '+score; }
+}
+</script>
